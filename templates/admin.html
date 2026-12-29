@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% block main %}
+<div id="machine">{% include "machine.html" %}</div>
+<details class="ui segment"><summary class="ui primary button">Add machine</summary>
+<form class="ui form" method="post" action="/admin/machines"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<p>On the new machine, copy the panel folder and run <code>sudo python3 link.py</code>.</p>
+<div class="field"><label>Machine name</label><input name="name" placeholder="node-2" required></div>
+<div class="field"><label>URL</label><input name="url" placeholder="https://....trycloudflare.com" required></div>
+<div class="field"><label>Code</label><input name="code" required></div><button class="ui primary button">Link machine</button></form></details>
+<div class="ui stackable two column grid">
+<div class="column"><form class="ui form raised segment" method="post" action="/vps"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+ <h3 class="ui dividing header">Create server</h3>
+ <div class="field"><label>Name</label><input name="name" placeholder="web-one" required></div>
+ <div class="field"><label>Machine</label><select name="node"><option value="">Main machine</option>{% for n in node_list %}<option value="{{ n.id }}">{{ n.name }}</option>{% endfor %}</select></div>
+ <div class="field"><label>Owner</label><select class="ui dropdown" name="owner">{% for u in users %}<option value="{{ u.id }}">{{ u.name }}</option>{% endfor %}</select></div>
+ <div class="three fields"><div class="field"><label>CPU cores</label><input type="number" name="cpu" value="{{ spec.cpu }}" min="1"></div>
+  <div class="field"><label>RAM (MB)</label><input type="number" name="ram" value="{{ spec.ram * 1024 }}" min="256"></div>
+  <div class="field"><label>Disk (GB)</label><input type="number" name="disk" value="{{ spec.disk }}" min="4"></div></div>
+ <div class="field"><div class="ui checkbox"><input type="checkbox" id="kvm" name="kvm" {% if not kvm and not node_list %}disabled{% endif %}><label for="kvm">Nested KVM{% if not kvm %} (not available on this host){% endif %}</label></div></div>
+ <button class="ui primary button"><i class="plus icon"></i>Create server</button></form></div>
+<div class="column">
+<form class="ui form raised segment" method="post" action="/admin/look" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+ <h3 class="ui dividing header">Appearance for the whole panel</h3>
+ <div class="two fields"><div class="field"><label>Theme</label><select class="ui dropdown" name="theme" id="theme">{% for t in themes %}<option value="{{ t }}" {{ 'selected' if t == theme }}>{{ t|capitalize }}</option>{% endfor %}</select></div>
+  <div class="field"><label>Background</label><select class="ui dropdown" name="bg">{% for b in backgrounds %}<option value="{{ b }}" {{ 'selected' if b == bg }}>{{ b|capitalize }}</option>{% endfor %}</select></div></div>
+ <div class="field"><label>Wallpaper: PNG, JPG (up to 8 MB) or animated MP4 (up to 6 MB)</label><input type="file" name="media" accept="image/png,image/jpeg,video/mp4"></div>
+ <button class="ui primary button"><i class="check icon"></i>Save appearance</button></form>
+<form class="ui form raised segment" method="post" action="/users"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+ <h3 class="ui dividing header">Create user</h3>
+ <div class="two fields"><div class="field"><label>Username</label><input name="name" required></div>
+ <div class="field"><label>Password</label><input type="password" name="password" minlength="8" required></div></div>
+ <button class="ui primary button"><i class="user icon"></i>Create user</button></form>
+</div></div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block main %}
+<div class="ui middle aligned center aligned grid login"><div class="column">
+ <h1 class="ui header">{{ panel }}<div class="sub header">Your own little server house</div></h1>
+ <form class="ui large form" method="post" action="/login"><div class="ui raised segment">
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <div class="field"><div class="ui left icon input"><i class="user icon"></i><input name="name" placeholder="Username" aria-label="Username" required></div></div>
+  <div class="field"><div class="ui left icon input"><i class="lock icon"></i><input type="password" name="password" placeholder="Password" aria-label="Password" required></div></div>
+  <button class="ui fluid large primary button"><i class="lock icon"></i>Log in</button>
+ </div></form>
+ <p><a href="/forgot">Forgot password</a>{% if signup %} | <a href="/register">Create account</a>{% endif %}</p>
+</div></div>
+{% endblock %}

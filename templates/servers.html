@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% block main %}
+<h2 class="ui dividing header"><i class="server icon"></i><div class="content">Servers</div></h2>
+<div class="ui two stackable cards" {% if busy %}data-busy{% endif %}>
+{% for v in vps %}<div class="ui raised card">
+ <div class="content">
+  <span class="ui right floated {{ 'green' if v.state == 'running' else 'red' if v.state in ['failed','stopped'] else 'yellow' }} label">{{ v.state }}</span>
+  <div class="header">{{ v.name }}</div>
+  <div class="meta">{{ v.cpu }} CPU, {{ v.ram }} MB RAM, {{ v.disk }} GB disk{% if v.kvm %}, KVM{% endif %}. Owner: {{ v.owner_name }}</div>
+  <div class="description">
+  {% if v.state == 'running' %}
+   {% if v.usage %}<p><i class="server icon"></i> Dedicated disk: {{ v.usage }}</p>{% endif %}
+   {% if v.ssh %}<div class="ui fluid action input"><input readonly value="{{ v.ssh }}" aria-label="SSH command"><button class="ui button" data-copy><i class="copy icon"></i>Copy</button></div>
+   {% else %}<p>Waiting for the SSH link.</p>{% endif %}
+   <p>Root password: <code>{{ v.password }}</code></p>{% endif %}
+  {% if v.state == 'creating' %}<div class="ui active centered inline loader"></div>{% endif %}
+  {% if v.error %}<div class="ui negative message">{{ v.error }}</div>{% endif %}
+  </div>
+ </div>
+ {% if v.state != 'creating' %}<div class="extra content">
+  {% if v.status == "ready" %}<a class="ui mini button" href="/vps/{{ v.id }}">Terminal and files</a>{% endif %}
+  {% for a,label,icon in [('tunnel','Regenerate SSH','sync'),('start','Start','play'),('stop','Stop','stop'),('restart','Restart','redo'),('password','New password','key')] %}
+  <form method="post" action="/vps/{{ v.id }}/{{ a }}"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button class="ui mini {{ 'primary' if a == 'tunnel' else 'basic' }} button"><i class="{{ icon }} icon"></i>{{ label }}</button></form>{% endfor %}
+  {% if me.admin %}<form method="post" action="/vps/{{ v.id }}/delete"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button class="ui mini red button" data-confirm><i class="trash icon"></i>Delete</button></form>{% endif %}
+ </div>{% endif %}
+</div>
+{% else %}<div class="ui fluid card"><div class="content">No servers yet.{% if me.admin %} <a href="/admin">Create one in Admin.</a>{% endif %}</div></div>{% endfor %}
+</div>
+{% if not me.admin %}<form class="ui form raised segment" method="post" action="/request"><input type="hidden" name="csrf" value="{{ session.csrf }}"><h3 class="ui header">{{ 'Request a server' if mode == '2' else 'Create your server' }}</h3>
+<p>{{ spec.cpu }} CPU, {{ spec.ram }} GB RAM, {{ spec.disk }} GB dedicated disk</p><div class="field"><label>Name</label><input name="name" required></div>
+<button class="ui primary button">{{ 'Send request' if mode == '2' else 'Create server' }}</button></form>{% endif %}
+<form class="ui form raised segment" method="post" action="/feedback"><input type="hidden" name="csrf" value="{{ session.csrf }}"><div class="field"><label>Feedback</label><textarea name="body" rows="2" required></textarea></div><button class="ui button">Send feedback</button></form>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block main %}
+<section class="ui very padded center aligned segment hero">
+ <div class="ui basic label">LXC containers, with KVM inside</div>
+ <h1 class="ui header">Your server, <em>ready in minutes.</em></h1>
+ <p class="lead">Create containers, open a terminal, manage files and connect over SSH without a public address.</p>
+ {% if me %}<a class="ui big primary button" href="/"><i class="server icon"></i>Open my servers</a>
+ {% else %}<a class="ui big primary button" href="/login"><i class="lock icon"></i>Sign in</a>{% if signup %}<a class="ui big button" href="/register"><i class="user icon"></i>Get started</a>{% endif %}{% endif %}
+</section>
+<div class="ui four stackable cards">
+{% for icon, title, text in [('server','LXC containers','Ubuntu servers with your choice of CPU, RAM and disk.'),('cube','Nested KVM','Run virtual machines inside a container on supported hosts.'),('key','Pinggy SSH','A temporary SSH link and root password, renewable any time.'),('terminal','Web commands','Run commands in your server from the browser.'),('folder','File manager','Upload, download, create folders and delete files.'),('chart','Server stats','Check memory, processes and CPU time.'),('redo','Reinstall','Start again with a fresh system.'),('cog','Your own style','Four themes, plus image or video wallpapers.')] %}
+ <div class="ui card"><div class="center aligned content"><i class="{{ icon }} icon big-symbol"></i><div class="header">{{ title }}</div><div class="description">{{ text }}</div></div></div>
+{% endfor %}
+</div>
+<h2 class="ui horizontal divider header">Three steps</h2>
+<div class="ui three stackable steps">
+ <div class="step"><i class="user icon"></i><div class="content"><div class="title">Sign in</div><div class="description">Use your panel account.</div></div></div>
+ <div class="step"><i class="server icon"></i><div class="content"><div class="title">Get a server</div><div class="description">Create one, or request it from the admin.</div></div></div>
+ <div class="step"><i class="terminal icon"></i><div class="content"><div class="title">Connect</div><div class="description">Copy your SSH link and start working.</div></div></div>
+</div>
+<div class="ui center aligned basic segment">{{ panel }}, open source</div>
+{% endblock %}

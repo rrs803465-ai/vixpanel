@@ -1,0 +1,11 @@
+<div class="ui raised segment"><h3 class="ui dividing header">Machine structure</h3>
+ <div class="node"><span class="dot on"></span><b>{{ host.hostname }}</b> (main machine, running)
+  <div class="mutedline">{{ host.cpu_cores }} CPU, load {{ host.load }} | RAM {{ host.ram_used_gb }}/{{ host.ram_total_gb }} GB | Disk {{ host.disk_used_gb }}/{{ host.disk_total_gb }} GB | Up {{ host.uptime_hours }} h | KVM {{ 'available' if host.kvm else 'not available' }}</div>
+ <ul class="tree"><li><span class="dot {{ 'on' if host.lxd == 'running' }}"></span>LXD ({{ host.lxd }})
+  <ul class="tree">{% for v in tree %}<li><span class="dot {{ 'on' if v.state == 'running' }}"></span><b>{{ v.name }}</b>: {{ v.state }}{% if v.suspended %}, suspended{% endif %}
+   <div class="mutedline">{{ v.owner }} | {{ v.cpu }} CPU, {{ v.ram_mb }} MB, {{ v.disk_gb }} GB{% if v.kvm %} | KVM{% endif %}</div></li>{% else %}<li>No servers yet</li>{% endfor %}</ul></li></ul></div>
+</div>
+{% for n in nodes %}<div class="ui raised segment"><span class="dot {{ 'on' if n.setup == 'ready' }}"></span><b>{{ n.name }}</b> (node: {{ n.setup }})
+ {% if n.stats %}<div class="mutedline">{{ n.stats.hostname }} | {{ n.stats.cpu_cores }} CPU, load {{ n.stats.load }} | RAM {{ n.stats.ram_used_gb }}/{{ n.stats.ram_total_gb }} GB | Disk {{ n.stats.disk_used_gb }}/{{ n.stats.disk_total_gb }} GB | Up {{ n.stats.uptime_hours }} h | KVM {{ 'available' if n.stats.kvm else 'not available' }}</div>{% endif %}
+ <ul class="tree">{% for name, state in n.servers.items() %}<li><span class="dot {{ 'on' if state == 'running' }}"></span>{{ name }}: {{ state }}</li>{% else %}<li>No servers yet</li>{% endfor %}</ul>
+ <form method="post" action="/admin/machines"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button class="ui mini red button" name="remove" value="{{ n.id }}" data-confirm>Remove machine</button></form></div>{% endfor %}

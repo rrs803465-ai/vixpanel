@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block main %}
+<form class="ui form raised segment" method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<h3 class="ui dividing header">Migration</h3>
+<p>This machine has been up {{ up }} hours.</p>
+<div class="field"><label><input type="checkbox" name="auto" {{ 'checked' if auto }}> Migrate automatically</label></div>
+<div class="field"><label>Start at this many hours of uptime</label><input name="after" value="{{ after }}"></div>
+<div class="field"><label>Standby machines (the one with the lowest uptime goes first)</label>
+{% for m in machines %}<p><label><input type="checkbox" name="standby" value="{{ m.id }}" {{ 'checked' if m.id|string in chosen }}> {{ m.name }}: {{ m.setup }}{% if m.stats %}, up {{ m.stats.uptime_hours }} h{% endif %}</label></p>{% else %}<p>Add a machine on the Admin page first.</p>{% endfor %}</div>
+<div class="field"><label>Cloudflare Tunnel token for your domain {{ '(saved; leave empty to keep)' if has_token }}</label><input type="password" name="cf_token" autocomplete="off"></div>
+<div class="field"><label>Extra host files or folders to move (absolute paths, space separated)</label><input name="paths" value="{{ paths }}" placeholder="/opt/myapp /etc/myapp.env"></div>
+<div class="field"><label>Extra host services to stop here and start there</label><input name="services" value="{{ services }}" placeholder="myapp.service"></div>
+<button class="ui primary button">Save</button></form>
+<form method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button class="ui button" name="now" value="1" data-confirm>Migrate now</button></form>
+<div class="ui raised segment"><h3 class="ui dividing header">Migration log</h3><pre>{{ lines }}</pre><a href="/admin/migration">Refresh</a></div>
+{% endblock %}

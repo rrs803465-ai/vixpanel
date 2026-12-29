@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% block main %}
+{% macro token() %}<input type="hidden" name="csrf" value="{{ session.csrf }}">{% endmacro %}
+{% macro field(label, name, type='text') %}<div class="field"><label>{{ label }}</label><input type="{{ type }}" name="{{ name }}" required></div>{% endmacro %}
+{% if kind == 'register' or kind == 'forgot' %}
+<form class="ui form raised segment" method="post">{{ token() }}
+ <h3 class="ui dividing header">{{ 'Create account' if kind == 'register' else 'Reset password' }}</h3>
+ {{ field('Username', 'name') }}{% if kind == 'forgot' %}{{ field('Recovery code', 'code') }}{% endif %}
+ {{ field('New password (8+ characters)', 'password', 'password') }}
+ <button class="ui primary button">Continue</button> <a href="/login">Back to log in</a></form>
+{% elif kind == 'account' %}
+<form class="ui form raised segment" method="post">{{ token() }}<h3 class="ui dividing header">Account</h3>
+ {{ field('Current password', 'password', 'password') }}
+ <div class="field"><label>New password</label><input type="password" name="new"></div>
+ <button class="ui primary button" name="action" value="password">Change password</button>
+ <button class="ui button" name="action" value="code">New recovery code</button>
+ <button class="ui red button" name="action" value="delete" data-confirm>Delete account</button></form>
+{% else %}
+<form class="ui form raised segment" method="post">{{ token() }}<h3 class="ui dividing header">Panel settings</h3>
+ <div class="field"><label>Broadcast message (leave empty to clear)</label><input name="broadcast" value="{{ broadcast }}"></div>
+ <div class="field"><label><input type="checkbox" name="signup" {{ 'checked' if signup }}> Allow people to sign up</label></div>
+ <button class="ui primary button" name="action" value="settings">Save settings</button></form>
+<div class="ui raised segment"><h3 class="ui dividing header">Server requests</h3>
+ {% for r in requests %}<form method="post">{{ token() }}<input type="hidden" name="id" value="{{ r.id }}">
+ <p>{{ r.owner }}: {{ r.name }}, {{ r.cpu }} CPU, {{ r.ram }} MB, {{ r.disk }} GB
+ <button class="ui mini primary button" name="action" value="approve">Approve</button><button class="ui mini button" name="action" value="deny">Deny</button></p></form>
+ {% else %}<p>No requests waiting.</p>{% endfor %}</div>
+<div class="ui raised segment"><h3 class="ui dividing header">Suspensions</h3>
+ {% for s in servers %}<form method="post">{{ token() }}<input type="hidden" name="id" value="{{ s.id }}">
+ <p>{{ s.name }} <button class="ui mini button" name="action" value="suspend">{{ 'Unsuspend' if suspended(s.id) else 'Suspend' }}</button></p></form>{% endfor %}</div>
+<div class="ui raised segment"><h3 class="ui dividing header">Feedback</h3>
+ {% for n in notes %}<p><b>{{ n.user }}:</b> {{ n.body }}</p>{% else %}<p>No feedback yet.</p>{% endfor %}</div>
+{% endif %}{% endblock %}

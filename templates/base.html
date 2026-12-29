@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-theme="{{ theme }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ panel }}</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui-css@2.5.0/semantic.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body class="bg-{{ bg }}">
+<div id="backdrop" {% if bg == 'image' %}style="background-image:url('{{ url_for('static', filename='uploads/' + image) }}')"{% endif %}></div>
+{% if bg == 'video' %}<video id="wall" autoplay muted loop playsinline src="{{ url_for('static', filename='uploads/' + video) }}"></video>{% endif %}
+<canvas id="sky" data-kind="{{ bg }}"></canvas>
+<div class="ui container">
+{% if not me %}<nav class="ui secondary pointing menu"><a class="header item" href="/">{{ panel }}</a><div class="right menu"><a class="item" href="/">Home</a><a class="item" href="/login">Sign in</a></div></nav>{% endif %}
+{% if me %}<nav class="ui stackable secondary pointing menu">
+ <div class="header item">{{ panel }}</div>
+ <a class="item {{ 'active' if request.path == '/home' }}" href="/home">Home</a>
+ <a class="item {{ 'active' if request.path == '/' }}" href="/">Servers</a>
+ <a class="item" href="/account">Account</a>
+ {% if me.admin %}<a class="item" href="/admin/inbox">Inbox</a><a class="item" href="/admin/api">API</a><a class="item" href="/admin/migration">Migration</a><a class="{{ 'active' if request.path == '/admin' }} item" href="/admin">Admin</a>{% endif %}
+ <div class="right menu"><div class="item">{{ me.name }}</div>
+  <form class="item" method="post" action="/logout"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button class="ui tiny basic button"><i class="sign-out icon"></i>Log out</button></form></div>
+</nav>{% endif %}
+{% for m in get_flashed_messages() %}<div class="ui message" role="alert">{{ m }}</div>{% endfor %}
+{% if broadcast %}<div class="ui info message">{{ broadcast }}</div>{% endif %}
+{% if moved_to %}<div class="ui warning message">This panel has moved to <b>{{ moved_to }}</b>.</div>{% elif frozen %}<div class="ui warning message">Migration in progress. Changes are paused.</div>{% endif %}
+<main>{% block main %}{% endblock %}</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="{{ url_for('static', filename='icons3d.js') }}"></script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>

@@ -1,0 +1,81 @@
+/* Layout is Semantic UI; this sets the classic look, themes and wallpapers. */
+:root{--bg:#f4f0e6;--card:#fffdf8;--ink:#2a251f;--mute:#776d5e;--line:#dccfb2;--accent:#7b2d35;--on:#fff;--gold:#a8864a}
+[data-theme=midnight]{--bg:#0c1220;--card:#141d31;--ink:#e8edf7;--mute:#93a1bd;--line:#2a3857;--accent:#86b2f5;--on:#0c1220;--gold:#c9a96a}
+[data-theme=forest]{--bg:#e9eee6;--card:#fbfcf8;--ink:#1b2a20;--mute:#5d7163;--line:#c5d1c0;--accent:#285c41;--on:#fff;--gold:#9c8145}
+[data-theme=royal]{--bg:#170e28;--card:#22163a;--ink:#f3ecfa;--mute:#ac9bc8;--line:#423063;--accent:#e0b760;--on:#241708;--gold:#e0b760}
+html,body{background:var(--bg)!important;color:var(--ink)!important;font-family:"Plus Jakarta Sans",system-ui,sans-serif!important;font-size:17px}
+.ui.container{padding-bottom:48px}
+h1,h2,h3,.ui.header,.ui.card .header,.ui.menu .header.item{font-family:"Outfit",system-ui,sans-serif!important;letter-spacing:.02em}
+.ui.header,.ui.header .sub.header,.ui.menu .item,.ui.form .field>label,.ui.checkbox label,.ui.card .header,.ui.card .content,.ui.card .description,.ui.list .item,.ui.statistic>.value,.ui.statistic>.label{color:var(--ink)!important}
+.ui.card .meta{color:var(--mute)!important}
+a{color:var(--accent)}
+h1.ui.header{font-size:3.4rem}
+.ui.dividing.header{border-bottom:1px solid var(--gold)!important}
+.ui.menu{border:0!important;border-bottom:3px double var(--gold)!important;margin:20px 0 32px!important;font-family:"Plus Jakarta Sans",system-ui,sans-serif!important}
+.ui.menu .header.item{font-size:1.9rem}
+.ui.segment,.ui.card,.ui.message{background:color-mix(in srgb,var(--card) 86%,transparent)!important;color:var(--ink)!important;backdrop-filter:blur(12px);border:1px solid var(--line)!important;border-radius:6px!important;box-shadow:0 18px 40px -24px rgba(0,0,0,.45)!important}
+.ui.segment{padding:26px!important}
+.ui.card{border-top:3px solid var(--gold)!important}
+.ui.card>.extra{border-color:var(--line)!important}
+.ui.card .extra form{display:inline-block;margin:3px}
+.ui.form input,.ui.form select,.ui.form textarea,.ui.input input{background:var(--bg)!important;color:var(--ink)!important;border-color:var(--line)!important;border-radius:4px!important}
+/* flat, quiet buttons: the depth belongs to the symbols */
+.ui.button{background:transparent!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:4px!important;box-shadow:none!important;font-family:"Plus Jakarta Sans",system-ui,sans-serif!important;font-size:1rem;transition:background .25s,border-color .25s}
+.ui.button:hover{border-color:var(--gold)!important;background:color-mix(in srgb,var(--gold) 14%,transparent)!important}
+.ui.primary.button{background:var(--accent)!important;color:var(--on)!important;border-color:var(--accent)!important}
+.ui.primary.button:hover{filter:brightness(1.12)}
+.ui.red.button{color:#c0392b!important;border-color:#c0392b!important}
+.ui.button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ui.button>i.icon,.ui.menu i.icon,.ui.header>i.icon{color:var(--gold)!important}
+i.icon.three{display:inline-block;background:center/contain no-repeat;width:1.9em!important;min-width:1.9em;height:1.9em!important;margin:-.5em .25em -.5em -.3em!important;vertical-align:middle;opacity:1!important;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35));transition:transform .35s}
+i.icon.three::before{content:""!important}
+.ui.button:hover>i.icon.three,.ui.menu a.item:hover>i.icon.three{transform:translateY(-2px) rotate(-7deg) scale(1.15)}
+.ui.icon.input>i.icon.three{top:50%;margin:-.95em 0 0!important}
+.ui.header>i.icon.three{width:2.4em!important;height:2.4em!important}
+code{overflow-wrap:anywhere}
+pre{max-height:360px;overflow:auto;white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);padding:14px}
+.login{min-height:90vh}.login>.column{max-width:430px}
+#backdrop,#sky,#wall{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#wall{object-fit:cover}
+.bg-image #backdrop{background:center/cover}
+.bg-aurora #backdrop{background:linear-gradient(120deg,var(--bg),var(--accent),var(--bg),var(--gold),var(--bg));background-size:400% 400%;opacity:.35;animation:drift 20s ease infinite}
+main,nav,.ui.card{animation:fade .8s ease both}
+.ui.card{transition:transform .3s}.ui.card:hover{transform:translateY(-3px)}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes drift{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){*,#backdrop{animation:none!important;transition:none!important}}
+
+/* home page */
+.hero{padding:64px 24px!important;margin-bottom:32px!important}
+.hero h1.ui.header{font-size:clamp(2.6rem,7vw,5rem);line-height:1.05}
+.hero em{color:var(--accent)}
+.lead{font-size:1.3rem;max-width:34em;margin:0 auto 28px;color:var(--mute)}
+i.icon.three.big-symbol{width:72px!important;height:72px!important;margin:4px auto 14px!important;display:block}
+.ui.horizontal.divider{margin:48px 0 24px}
+.ui.steps,.ui.steps .step{background:var(--card)!important;border-color:var(--line)!important;color:var(--ink)!important}
+.ui.steps .step .title,.ui.steps .step .description{color:var(--ink)!important}
+.ui.steps .step::after{display:none!important}
+.ui.label{background:transparent!important;border:1px solid var(--gold)!important;color:var(--ink)!important}
+.ui.card .content i.icon{color:var(--accent)!important}
+
+.ui,.ui.input input,.ui.form input,.ui.form select,.ui.form textarea,.ui.steps .step .title{font-family:"Plus Jakarta Sans",system-ui,sans-serif!important}
+h1.ui.header,h2.ui.header,h3.ui.header,.ui.card .header,.ui.menu .header.item{font-family:"Outfit",system-ui,sans-serif!important}
+body{font-size:15px}
+
+/* fix: let wallpapers show, readable menu text, smaller heading symbols */
+html{background:var(--bg)!important}
+body{background:transparent!important}
+.ui.secondary.pointing.menu .header.item,.ui.secondary.pointing.menu a.item,.ui.secondary.pointing.menu a.item:hover,.ui.secondary.pointing.menu a.active.item{color:var(--ink)!important}
+.ui.basic.button,.ui.basic.button:hover,.ui.basic.button:focus,.ui.basic.button:active{color:var(--ink)!important}
+.ui.header>i.icon.three{width:1.6em!important;min-width:1.6em;height:1.6em!important;margin:0 .35em 0 0!important}
+.bg-aurora #backdrop{opacity:.5}
+
+/* machine tree */
+ul.tree{list-style:none;margin:10px 0 0 6px;padding:0}
+ul.tree li{position:relative;padding:8px 0 4px 26px;border-left:2px solid var(--line)}
+ul.tree li:last-child{border-color:transparent}
+ul.tree li::before{content:"";position:absolute;left:-2px;top:0;width:20px;height:20px;border-left:2px solid var(--line);border-bottom:2px solid var(--line)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#c0392b;margin-right:8px}
+.dot.on{background:#27ae60;box-shadow:0 0 0 0 #27ae6099;animation:pulse 2s infinite}
+.mutedline{opacity:.7;font-size:.9em}
+@keyframes pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}

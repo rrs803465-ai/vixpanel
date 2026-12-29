@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block main %}
+<div class="ui raised segment"><h3 class="ui dividing header">API keys</h3>
+ {% if new %}<div class="ui positive message">Copy this key now. It is shown only once.<div class="ui fluid action input"><input readonly value="{{ new }}" aria-label="New key"><button class="ui button" data-copy>Copy</button></div></div>{% endif %}
+ <form class="ui form" method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}"><div class="ui fluid action input"><input name="label" placeholder="Key name, e.g. discord bot"><button class="ui primary button">Generate key</button></div></form>
+ {% for k in keys %}<form method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}"><p>{{ k.label }} (made {{ k.created }}) <button class="ui mini red button" name="revoke" value="{{ k.id }}" data-confirm>Revoke</button></p></form>{% else %}<p>No keys yet.</p>{% endfor %}
+</div>
+<div class="ui raised segment"><h3 class="ui dividing header">API documentation</h3>
+ <p>Send <code>Authorization: Bearer YOUR_KEY</code> with every request. A key has full admin power, so keep it secret. Replies are JSON; errors look like <code>{"error": "..."}</code>.</p>
+ <p>Status codes: 200 OK, 201 user created, 202 server building, 400 bad input, 401 bad key, 404 not found, 409 conflict, 502 LXD failed.</p>
+ {% for method, path, data, text in docs %}<h4 class="ui header">{{ text }}</h4>
+<pre>curl -X {{ method }} {{ base }}{{ path }} \
+  -H "Authorization: Bearer YOUR_KEY"{% if data %} \
+  -H "Content-Type: application/json" \
+  -d '{{ data }}'{% endif %}</pre>{% endfor %}
+</div>
+{% endblock %}

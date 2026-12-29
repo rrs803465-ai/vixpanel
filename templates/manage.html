@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block main %}
+{% macro hidden() %}<input type="hidden" name="csrf" value="{{ session.csrf }}"><input type="hidden" name="path" value="{{ path }}">{% endmacro %}
+<h2 class="ui dividing header">{{ v.name }}</h2>
+<div class="ui small statistics">{% for k, val in stats.items() %}<div class="statistic"><div class="value">{{ val }}</div><div class="label">{{ k }}</div></div>{% endfor %}</div>
+<form class="ui form raised segment" method="post" action="/vps/{{ v.id }}/do">{{ hidden() }}<h3 class="ui header">Terminal</h3>
+ <pre>{{ output or 'Run one command at a time. Each stops after 30 seconds.' }}</pre>
+ <div class="ui fluid action input"><input name="cmd" placeholder="uname -a" aria-label="Command"><button class="ui primary button" name="action" value="run">Run</button></div></form>
+<div class="ui raised segment"><h3 class="ui header">Files in {{ path }}</h3>
+ <div class="ui divided list"><div class="item"><a href="?path={{ parent|urlencode }}">Up one folder</a></div>
+ {% for f in files %}<form class="item" method="post" action="/vps/{{ v.id }}/do">{{ hidden() }}<input type="hidden" name="target" value="{{ join(path, f) }}">
+  {% if f.endswith('/') %}<a href="?path={{ join(path, f)|urlencode }}">{{ f }}</a>{% else %}<a href="/vps/{{ v.id }}/download?path={{ join(path, f)|urlencode }}">{{ f }}</a>{% endif %}
+  <button class="ui mini right floated button" name="action" value="delete" data-confirm>Delete</button></form>{% endfor %}</div>
+ <form class="ui form" method="post" action="/vps/{{ v.id }}/do" enctype="multipart/form-data">{{ hidden() }}
+  <div class="field"><input type="file" name="file" aria-label="File"></div><button class="ui button" name="action" value="upload">Upload</button>
+  <div class="ui action input"><input name="name" placeholder="New folder"><button class="ui button" name="action" value="mkdir">Create folder</button></div></form></div>
+<form method="post" action="/vps/{{ v.id }}/do">{{ hidden() }}<button class="ui red button" name="action" value="reinstall" data-confirm>Reinstall (erases everything)</button></form>
+{% endblock %}
